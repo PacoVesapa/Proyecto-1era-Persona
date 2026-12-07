@@ -16,6 +16,12 @@ public class ReceiveDamage : MonoBehaviour
     public NavMeshAgent agent;
     public float totalhealth = 100f;
     public CapsuleCollider hitbox;
+    public enum EstadoEnemigo
+    {
+        Vivo,
+        Muerto
+    }
+    public EstadoEnemigo estadoActual = EstadoEnemigo.Vivo;
     void Start()
     {
         enemyAnimator = GetComponentInChildren<Animator>();
@@ -30,6 +36,8 @@ public class ReceiveDamage : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
+        if (estadoActual != EstadoEnemigo.Vivo)
+            return;
         if (other.gameObject.CompareTag("Projectile"))
         {
             Debug.Log("Received Damage");
@@ -42,8 +50,21 @@ public class ReceiveDamage : MonoBehaviour
             }
             if (health <= 0)
             {
-                StartCoroutine(Death());
+                CambiarEstado(EstadoEnemigo.Muerto);
             }
+        }
+    }
+    private void CambiarEstado(EstadoEnemigo nuevoEstado)
+    {
+        estadoActual = nuevoEstado;
+        switch (estadoActual)
+        {
+            case EstadoEnemigo.Vivo:
+                break;
+
+            case EstadoEnemigo.Muerto:
+                StartCoroutine(Death());
+                break;
         }
     }
     public IEnumerator Death()
