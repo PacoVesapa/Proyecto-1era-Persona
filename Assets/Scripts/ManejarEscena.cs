@@ -3,6 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class ManejarEscena : MonoBehaviour
 {
+    private void Start()
+    {
+        Time.timeScale = 1.0f;
+    }
     public void CambiarEscena()
     {
         SceneManager.LoadScene("Nivel");

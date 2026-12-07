@@ -71,6 +71,12 @@ public class PlayerDamage : MonoBehaviour
             Debug.Log("Received Damage");
             StartCoroutine(RecibirDanio(30));
         }
+        else if (other.gameObject.CompareTag("ToxicEnemy") && !esInmune)
+        {
+            Debug.Log("Received Damage");
+            StartCoroutine(RecibirDanio(5));
+            StartCoroutine(Poison());
+        }
     }
     public IEnumerator RecibirDanio(float daño)
     {
@@ -117,6 +123,29 @@ public class PlayerDamage : MonoBehaviour
         {
             BarraVidaFondo.fillAmount -= 0.01f;
             yield return new WaitForSeconds(0.05f);
+        }
+    }
+    public IEnumerator Poison()
+    {
+        float poisonDuration = 5f;
+        while (poisonDuration > 0)
+        {
+            if (jugadorMuerto)
+            {
+                yield break;
+            }
+            vida -= 5;
+            BarraVida.fillAmount = vida / totalhealth;
+            StartCoroutine(FondoVida());
+            if (vida <= 0)
+            {
+                vida = 0;
+                BarraVida.fillAmount = 0f;
+                Die();
+                yield break;
+            }
+            poisonDuration -= 1f;
+            yield return new WaitForSeconds(1f);
         }
     }
     public void Die()

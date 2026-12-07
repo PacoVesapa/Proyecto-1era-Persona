@@ -19,6 +19,7 @@ public class ReceiveDamage : MonoBehaviour
     public enum EstadoEnemigo
     {
         Vivo,
+        Quemado,
         Muerto
     }
     public EstadoEnemigo estadoActual = EstadoEnemigo.Vivo;
@@ -27,12 +28,6 @@ public class ReceiveDamage : MonoBehaviour
         enemyAnimator = GetComponentInChildren<Animator>();
         agent = GetComponent<NavMeshAgent>();
         hitbox = GetComponent<CapsuleCollider>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -50,6 +45,7 @@ public class ReceiveDamage : MonoBehaviour
             }
             if (health <= 0)
             {
+                HealthText.text = "0";
                 CambiarEstado(EstadoEnemigo.Muerto);
             }
         }
@@ -62,9 +58,37 @@ public class ReceiveDamage : MonoBehaviour
             case EstadoEnemigo.Vivo:
                 break;
 
+            case EstadoEnemigo.Quemado:
+                StartCoroutine(Burn());
+                break;
+
             case EstadoEnemigo.Muerto:
                 StartCoroutine(Death());
                 break;
+        }
+    }
+    public IEnumerator Burn()
+    {
+        if (estadoActual == EstadoEnemigo.Muerto)
+            yield break;
+        bool isBurning = true;
+        float burnDuration = 5f;
+        while (isBurning && burnDuration > 0)
+        {
+            health -= 5;
+            healthbar.fillAmount = health / totalhealth;
+            if (health >= 0)
+            {
+                HealthText.text = health.ToString();
+            }
+            if (health <= 0)
+            {
+                CambiarEstado(EstadoEnemigo.Muerto);
+                isBurning = false;
+                break;
+            }
+            yield return new WaitForSeconds(1f);
+            burnDuration--;
         }
     }
     public IEnumerator Death()

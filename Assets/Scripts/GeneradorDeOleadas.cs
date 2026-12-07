@@ -8,9 +8,9 @@ public class GeneradorDeOleadas : MonoBehaviour
     public Transform[] spawnPoints;        // Puntos de spawn en el mapa
 
     [Header("Prefabs de Enemigos")]
-    public GameObject normalEnemyPrefab;   // Enemigo normal (80% de probabilidad)
-    public GameObject bigEnemyPrefab;      // Enemigo grande (20% de probabilidad)
-
+    public GameObject normalEnemyPrefab;   // Enemigo normal (70% de probabilidad)
+    public GameObject bigEnemyPrefab;      // Enemigo grande (10% de probabilidad)
+    public GameObject toxicEnemyPrefab;    // Enemigo tóxico (20% de probabilidad)
     [Header("Estado de la Ronda")]
     public int currentRound = 0;           // Ronda actual
     public TMP_Text TextoRonda;                     // Texto que muestra la ronda actual
@@ -82,13 +82,17 @@ public class GeneradorDeOleadas : MonoBehaviour
         float randomChance = Random.Range(0f, 100f);
         GameObject prefabToSpawn;
 
-        if (randomChance <= 80f)
+        if (randomChance <= 70f)
         {
-            prefabToSpawn = normalEnemyPrefab; // 80% de probabilidad (de 0 a 80)
+            prefabToSpawn = normalEnemyPrefab; // 70% de probabilidad (de 0 a 70)
+        }
+        else if (randomChance <= 90f)
+        {
+            prefabToSpawn = toxicEnemyPrefab;    // 20% de probabilidad (de 70.01 a 90)
         }
         else
         {
-            prefabToSpawn = bigEnemyPrefab;    // 20% de probabilidad (de 80.01 a 100)
+            prefabToSpawn = bigEnemyPrefab;  // 10% de probabilidad (de 90.01 a 100)
         }
 
         // 3. Instanciar el enemigo elegido
