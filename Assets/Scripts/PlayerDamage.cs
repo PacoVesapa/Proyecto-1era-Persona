@@ -1,3 +1,4 @@
+using StarterAssets;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -156,7 +157,8 @@ public class PlayerDamage : MonoBehaviour
         }
         Debug.Log("Player has died");
         jugadorMuerto = true;
-        StarterAssets.StarterAssetsInputs.jugadorMuerto = true;
+        StarterAssetsInputs.jugadorMuerto = true;
+        Pistola.jugadorMuerto = true;
         StopAllCoroutines();
         curacion = null;
         panelDerrota.SetActive(true);

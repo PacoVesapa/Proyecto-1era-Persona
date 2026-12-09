@@ -2,15 +2,20 @@ using UnityEngine;
 
 public class ControlarArmas : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Armas")]
+    public GameObject pistola;
+    public GameObject lanzallamas;
+
+    private bool usandoLanzallamas = false;
     void Start()
     {
-        
+        pistola.SetActive(true);
+        lanzallamas.SetActive(false);
     }
-
-    // Update is called once per frame
-    void Update()
+    public void OnGunSwap()
     {
-        
+        usandoLanzallamas = !usandoLanzallamas;
+        pistola.SetActive(!usandoLanzallamas);
+        lanzallamas.SetActive(usandoLanzallamas);
     }
 }
