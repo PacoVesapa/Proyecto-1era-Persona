@@ -16,6 +16,7 @@ public class ReceiveDamage : MonoBehaviour
     public NavMeshAgent agent;
     public float totalhealth = 100f;
     public CapsuleCollider hitbox;
+    float burnDuration = 5f;
     public enum EstadoEnemigo
     {
         Vivo,
@@ -49,8 +50,13 @@ public class ReceiveDamage : MonoBehaviour
                 CambiarEstado(EstadoEnemigo.Muerto);
             }
         }
+        else if (other.gameObject.CompareTag("Fire"))
+        {
+            Debug.Log("Received Burn Damage");
+            CambiarEstado(EstadoEnemigo.Quemado);
+        }
     }
-    private void CambiarEstado(EstadoEnemigo nuevoEstado)
+    public void CambiarEstado(EstadoEnemigo nuevoEstado)
     {
         estadoActual = nuevoEstado;
         switch (estadoActual)
@@ -72,7 +78,7 @@ public class ReceiveDamage : MonoBehaviour
         if (estadoActual == EstadoEnemigo.Muerto)
             yield break;
         bool isBurning = true;
-        float burnDuration = 5f;
+        burnDuration = 5f;
         while (isBurning && burnDuration > 0)
         {
             health -= 5;
@@ -87,9 +93,10 @@ public class ReceiveDamage : MonoBehaviour
                 isBurning = false;
                 break;
             }
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.5f);
             burnDuration--;
         }
+        estadoActual = EstadoEnemigo.Vivo;
     }
     public IEnumerator Death()
     {

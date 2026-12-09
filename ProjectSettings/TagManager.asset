@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - BigEnemy
   - ToxicEnemy
+  - Fire
   layers:
   - Default
   - TransparentFX
