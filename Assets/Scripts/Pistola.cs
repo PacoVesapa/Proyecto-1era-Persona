@@ -10,19 +10,10 @@ public class Pistola : MonoBehaviour
     public Transform proyectilSpawnPoint;
     public float ShootForce = 20f;
     public ParticleSystem efectoDisparo;
-    //public void OnShoot(InputValue value)
-    //{
-    //    if (jugadorMuerto)
-    //    {
-    //        return;
-    //    }
-    //    else if (!gameObject.activeInHierarchy)
-    //    {
-    //        return;
-    //    }
-    //    Debug.Log("Shoot");
-    //    Shoot();
-    //}
+    private void Start()
+    {
+        jugadorMuerto = false;
+    }
     private void Update()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame)

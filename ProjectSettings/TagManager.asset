@@ -10,6 +10,7 @@ TagManager:
   - BigEnemy
   - ToxicEnemy
   - Fire
+  - Battery
   layers:
   - Default
   - TransparentFX

@@ -7,19 +7,22 @@ using UnityEngine.UI;
 
 public class PlayerDamage : MonoBehaviour
 {
-    public static bool jugadorMuerto = false;
+    [HideInInspector]public static bool jugadorMuerto = false;
+    [Header("Vida")]
     public int vida = 100;
     public Image BarraVida;
     public Image BarraVidaFondo;
     public float totalhealth = 100f;
+    [Header("Inmunidad")]
     public float tiempoinmune = 2f;
     public bool esInmune = false;
     public float healingcd = 10f;
-    public float tiempoSinRecibirDanio = 0f;
-    public GameObject panelDerrota;
+    public float tiempoSinRecibirDanio = 0f;  
+    [HideInInspector] public PuntajeManager puntaje;
     private Coroutine curacion;
     void Start()
     {
+        puntaje = FindFirstObjectByType<PuntajeManager>();
     }
 
     // Update is called once per frame
@@ -41,38 +44,21 @@ public class PlayerDamage : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if (jugadorMuerto)
+        if (jugadorMuerto || esInmune)
         {
             return;
-        }
-        if (hit.gameObject.CompareTag("Enemy") && !esInmune)
+        }     
+        if (hit.gameObject.CompareTag("Enemy"))
         {
             Debug.Log("Received Damage");
             StartCoroutine(RecibirDanio(10));
         }
-        else if (hit.gameObject.CompareTag("BigEnemy") && !esInmune)
+        else if (hit.gameObject.CompareTag("BigEnemy"))
         {
             Debug.Log("Received Damage");
             StartCoroutine(RecibirDanio(30));
         }
-    }
-    private void OnTriggerStay(Collider other)
-    {
-        if (jugadorMuerto)
-        {
-            return;
-        }
-        if (other.gameObject.CompareTag("Enemy") && !esInmune)
-        {
-            Debug.Log("Received Damage");
-            StartCoroutine(RecibirDanio(10));
-        }
-        else if (other.gameObject.CompareTag("BigEnemy") && !esInmune)
-        {
-            Debug.Log("Received Damage");
-            StartCoroutine(RecibirDanio(30));
-        }
-        else if (other.gameObject.CompareTag("ToxicEnemy") && !esInmune)
+        else if (hit.gameObject.CompareTag("ToxicEnemy"))
         {
             Debug.Log("Received Damage");
             StartCoroutine(RecibirDanio(5));
@@ -135,7 +121,7 @@ public class PlayerDamage : MonoBehaviour
             {
                 yield break;
             }
-            vida -= 5;
+            vida -= 8;
             BarraVida.fillAmount = vida / totalhealth;
             StartCoroutine(FondoVida());
             if (vida <= 0)
@@ -161,7 +147,7 @@ public class PlayerDamage : MonoBehaviour
         Pistola.jugadorMuerto = true;
         StopAllCoroutines();
         curacion = null;
-        panelDerrota.SetActive(true);
+        puntaje.FinalizarPartida();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0f;
