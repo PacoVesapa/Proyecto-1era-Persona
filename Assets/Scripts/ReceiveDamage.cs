@@ -18,6 +18,7 @@ public class ReceiveDamage : MonoBehaviour
     [HideInInspector]public CapsuleCollider hitbox;
     [HideInInspector] public PuntajeManager puntajemanager;
     [HideInInspector] public ControlarArmas controlador;
+    [HideInInspector] public EnemyNavigation navegacion;
     float burnDuration = 5f;
     public GameObject Bateria;
     public enum EstadoEnemigo
@@ -29,11 +30,13 @@ public class ReceiveDamage : MonoBehaviour
     public EstadoEnemigo estadoActual = EstadoEnemigo.Vivo;
     void Start()
     {
+
         controlador = FindFirstObjectByType<ControlarArmas>();
         puntajemanager = FindFirstObjectByType<PuntajeManager>();
         enemyAnimator = GetComponentInChildren<Animator>();
         agent = GetComponent<NavMeshAgent>();
         hitbox = GetComponent<CapsuleCollider>();
+        navegacion = GetComponent<EnemyNavigation>();
     }
     private void OnCollisionEnter(Collision other)
     {
@@ -97,6 +100,7 @@ public class ReceiveDamage : MonoBehaviour
             }
             if (health <= 0)
             {
+                HealthText.text = "0";
                 CambiarEstado(EstadoEnemigo.Muerto);
                 isBurning = false;
                 yield break;
@@ -112,19 +116,21 @@ public class ReceiveDamage : MonoBehaviour
     //Un sistema de que cuando muera, antes de destruirlo, suelte una bateria en su lugar
     public IEnumerator Death()
     {
-        int randomChance = Random.Range(0, 100);
         if (waveManager != null)
         {
             waveManager.EnemyDied();
         }
+        puntajemanager.SumarPuntos(100);
         hitbox.enabled = false;
         agent.speed = 0;
+        navegacion.isAlive = false;
         enemyAnimator.SetBool("IsDead", true);
         yield return new WaitForSecondsRealtime(3f);
-        
-        if (randomChance < 50) // 50% chance to drop a battery
+        Vector3 spawnPosition = transform.position + new Vector3(0, -0.6f, 0); // Ajusta la altura según sea necesario
+        int randomChance = Random.Range(0, 100);
+        if (randomChance < 20) // 20% chance to drop a battery
         {
-            Instantiate(Bateria, transform.position,Quaternion.identity);
+            Instantiate(Bateria, spawnPosition,Quaternion.identity);
         }
 
         Destroy(gameObject);

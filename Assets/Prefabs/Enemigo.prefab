@@ -217,6 +217,7 @@ MonoBehaviour:
   hitbox: {fileID: 0}
   puntajemanager: {fileID: 0}
   controlador: {fileID: 0}
+  Bateria: {fileID: 4913831234589856574, guid: f4db5dc27afee904c8c3e2b21cbc1bf9, type: 3}
   estadoActual: 0
 --- !u!195 &-3416306097812555807
 NavMeshAgent:

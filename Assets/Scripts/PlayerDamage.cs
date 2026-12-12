@@ -20,9 +20,11 @@ public class PlayerDamage : MonoBehaviour
     public float tiempoSinRecibirDanio = 0f;  
     [HideInInspector] public PuntajeManager puntaje;
     private Coroutine curacion;
+    public DanioEfectos efectosDanio;
     void Start()
     {
         puntaje = FindFirstObjectByType<PuntajeManager>();
+        efectosDanio = FindFirstObjectByType<DanioEfectos>();
     }
 
     // Update is called once per frame
@@ -71,6 +73,7 @@ public class PlayerDamage : MonoBehaviour
         {
             yield break;
         }
+        efectosDanio.MostrarDanio();
         tiempoSinRecibirDanio = 0f;
         if (curacion != null)
         {
@@ -114,6 +117,7 @@ public class PlayerDamage : MonoBehaviour
     }
     public IEnumerator Poison()
     {
+        efectosDanio.ActivarVeneno();
         float poisonDuration = 5f;
         while (poisonDuration > 0)
         {
@@ -134,6 +138,7 @@ public class PlayerDamage : MonoBehaviour
             poisonDuration -= 1f;
             yield return new WaitForSeconds(1f);
         }
+        efectosDanio.DesactivarVeneno();
     }
     public void Die()
     {

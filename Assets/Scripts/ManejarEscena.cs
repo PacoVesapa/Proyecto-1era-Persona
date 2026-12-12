@@ -7,9 +7,14 @@ public class ManejarEscena : MonoBehaviour
     {
         Time.timeScale = 1.0f;
     }
-    public void CambiarEscena()
+    public void NivelNormal()
     {
-        SceneManager.LoadScene("Nivel");
+        SceneManager.LoadScene("NivelNormal");
+        Time.timeScale = 1.0f;
+    }
+    public void NivelInfinito()
+    {
+        SceneManager.LoadScene("NivelInfinito");
         Time.timeScale = 1.0f;
     }
     public void ReiniciarEscena()
